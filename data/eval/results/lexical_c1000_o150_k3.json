@@ -10,7 +10,7 @@
     "documents": 49,
     "chunks": 852,
     "avg_chars": 641,
-    "seconds": 1.6
+    "seconds": 1.5
   },
   "retrieval": {
     "n_questions": 15,
