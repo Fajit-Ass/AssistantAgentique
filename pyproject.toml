@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assistant-support"
+version = "0.1.0"
+description = "Assistant de support technique (agent + RAG) sur la documentation FastAPI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "chromadb>=0.5",
+  "numpy>=1.24",
+  "pydantic>=2.5",
+  "python-dotenv>=1.0",
+  "requests>=2.31",
+  "anthropic>=0.40",
+  "openai>=1.40",
+]
+
+[project.optional-dependencies]
+# Embeddings denses locaux (recommandé, ~120 Mo de modèle téléchargé au 1er lancement)
+local-embeddings = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = ["src", "src.ingestion", "src.rag", "src.agent", "src.tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
