@@ -1,0 +1,176 @@
+{
+  "config": {
+    "embedding": "lexical",
+    "chunk_size": 1000,
+    "overlap": 150,
+    "k": 3
+  },
+  "index": {
+    "collection": "fastapi-lexical-d472e6-c1000-o150",
+    "documents": 49,
+    "chunks": 852,
+    "avg_chars": 641,
+    "seconds": 1.6
+  },
+  "retrieval": {
+    "n_questions": 15,
+    "hit_at_k": 0.733,
+    "precision_at_k": 0.378,
+    "mrr": 0.622,
+    "page_hit_at_k": 1.0
+  },
+  "details": {
+    "retrieval": [
+      {
+        "id": "q01",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 1,
+        "top_sources": [
+          "tutorial__query-params",
+          "tutorial__dependencies__dependencies-in-path-operation-decorators",
+          "tutorial__query-param-models"
+        ]
+      },
+      {
+        "id": "q02",
+        "first_relevant_rank": 2,
+        "relevant_in_top_k": 1,
+        "top_sources": [
+          "tutorial__query-params-str-validations",
+          "tutorial__query-params-str-validations",
+          "tutorial__query-params-str-validations"
+        ]
+      },
+      {
+        "id": "q03",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 1,
+        "top_sources": [
+          "tutorial__path-params-numeric-validations",
+          "tutorial__path-params",
+          "tutorial__path-params"
+        ]
+      },
+      {
+        "id": "q04",
+        "first_relevant_rank": null,
+        "relevant_in_top_k": 0,
+        "top_sources": [
+          "tutorial__background-tasks",
+          "tutorial__dependencies__dependencies-with-yield",
+          "tutorial__middleware"
+        ]
+      },
+      {
+        "id": "q05",
+        "first_relevant_rank": null,
+        "relevant_in_top_k": 0,
+        "top_sources": [
+          "tutorial__request-files",
+          "tutorial__body",
+          "tutorial__body"
+        ]
+      },
+      {
+        "id": "q06",
+        "first_relevant_rank": 2,
+        "relevant_in_top_k": 2,
+        "top_sources": [
+          "tutorial__sql-databases",
+          "tutorial__response-model",
+          "tutorial__response-model"
+        ]
+      },
+      {
+        "id": "q07",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 1,
+        "top_sources": [
+          "tutorial__handling-errors",
+          "tutorial__security__oauth2-jwt",
+          "tutorial__handling-errors"
+        ]
+      },
+      {
+        "id": "q08",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 3,
+        "top_sources": [
+          "tutorial__cors",
+          "tutorial__cors",
+          "tutorial__cors"
+        ]
+      },
+      {
+        "id": "q09",
+        "first_relevant_rank": null,
+        "relevant_in_top_k": 0,
+        "top_sources": [
+          "tutorial__dependencies__classes-as-dependencies",
+          "tutorial__background-tasks",
+          "tutorial__dependencies__index"
+        ]
+      },
+      {
+        "id": "q10",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 2,
+        "top_sources": [
+          "tutorial__dependencies__dependencies-with-yield",
+          "tutorial__dependencies__dependencies-with-yield",
+          "tutorial__middleware"
+        ]
+      },
+      {
+        "id": "q11",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 2,
+        "top_sources": [
+          "tutorial__request-files",
+          "tutorial__request-forms-and-files",
+          "tutorial__request-files"
+        ]
+      },
+      {
+        "id": "q12",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 1,
+        "top_sources": [
+          "tutorial__security__first-steps",
+          "tutorial__security__simple-oauth2",
+          "tutorial__security__oauth2-jwt"
+        ]
+      },
+      {
+        "id": "q13",
+        "first_relevant_rank": 1,
+        "relevant_in_top_k": 2,
+        "top_sources": [
+          "tutorial__response-status-code",
+          "tutorial__response-status-code",
+          "tutorial__response-status-code"
+        ]
+      },
+      {
+        "id": "q14",
+        "first_relevant_rank": 3,
+        "relevant_in_top_k": 1,
+        "top_sources": [
+          "tutorial__header-param-models",
+          "tutorial__header-param-models",
+          "tutorial__header-params"
+        ]
+      },
+      {
+        "id": "q15",
+        "first_relevant_rank": null,
+        "relevant_in_top_k": 0,
+        "top_sources": [
+          "tutorial__testing",
+          "tutorial__testing",
+          "tutorial__testing"
+        ]
+      }
+    ]
+  }
+}

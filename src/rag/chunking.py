@@ -103,6 +103,19 @@ def _split_sections(md: str) -> list[tuple[str, str]]:
     return sections
 
 
+def _split_long_line(lines: list[str], max_len: int) -> list[str]:
+    """Coupe aux espaces toute ligne plus longue que max_len (long paragraphe sans retour à la ligne)."""
+    out: list[str] = []
+    for ln in lines:
+        while len(ln) > max_len:
+            cut = ln.rfind(" ", 0, max_len)
+            cut = cut if cut > max_len // 2 else max_len
+            out.append(ln[:cut].rstrip())
+            ln = ln[cut:].lstrip()
+        out.append(ln)
+    return out
+
+
 def _split_units(body: str, max_len: int) -> list[str]:
     """Paragraphes / blocs de code ; une unité trop longue est coupée par lignes."""
     units: list[str] = []
@@ -131,7 +144,7 @@ def _split_units(body: str, max_len: int) -> list[str]:
             final.append(u)
             continue
         buf = ""
-        for ln in u.splitlines():
+        for ln in _split_long_line(u.splitlines(), max_len):
             if buf and len(buf) + len(ln) + 1 > max_len:
                 final.append(buf)
                 buf = ln
