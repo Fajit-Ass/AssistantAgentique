@@ -59,10 +59,13 @@ recouvrent (q19 « AWS Lambda » : 0,24, à cause de « first steps »/« deploy
 suffit donc pas** à détecter l'absence de réponse : le refus repose sur la consigne de refus normalisée du prompt
 (`rag_generation.v1.md`, §3), vérifiable automatiquement via la phrase « Je ne trouve pas cette information… ».
 
-## 4. À compléter après exécution avec un vrai LLM
+## 4. Génération — en attente de crédits LLM
 
-> Ces résultats **n'ont pas pu être mesurés lors de la préparation de ce dépôt** (aucun accès à un LLM / à un
-> modèle d'embedding dense dans l'environnement de développement). Ils sont à produire par vous, puis à recopier ici.
+> L'embedding dense E5 a été exécuté localement. Une tentative réelle avec `anthropic` / `claude-sonnet-5-5`
+> a renvoyé `BadRequestError: 400 Your credit balance is too low to access the Anthropic API` pour chaque
+> appel. L'évaluation `--with-llm` n'a donc pas été lancée : les métriques ci-dessous restent non mesurées,
+> et aucune réponse ou valeur n'est extrapolée. Les traces de la tentative sont dans `docs/demos_live.md`
+> et `logs/demo_*.jsonl`. Relancer la commande après ajout de crédits.
 
 ```bash
 python -m src.rag.evaluate --with-llm \
