@@ -97,11 +97,13 @@ class Agent:
                 self.memory.add({"role": "assistant", "content": result.answer})
                 break
 
+            if not resp.tool_calls:  # le LLM a décidé de répondre
+                text = resp.text.strip() or "Je n'ai pas de réponse à proposer."
+                self.memory.add({"role": "assistant", "content": text})  # jamais de message assistant vide
+                result.answer = self._with_sources(text)
+                break
             self.memory.add({"role": "assistant", "content": resp.text,
                              "tool_calls": [{"id": c.id, "name": c.name, "arguments": c.arguments} for c in resp.tool_calls]})
-            if not resp.tool_calls:  # le LLM a décidé de répondre
-                result.answer = self._with_sources(resp.text.strip()) or "Je n'ai pas de réponse à proposer."
-                break
 
             for call in resp.tool_calls:
                 tr = self.tools.execute(call.name, call.arguments)

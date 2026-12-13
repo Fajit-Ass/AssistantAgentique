@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from src.rag.store import Passage, Retriever
 from src.tools.registry import Tool, ToolError, ToolRegistry
-from src.tools.tickets import PRIORITES, STATUTS, TicketRepository
+from src.tools.tickets import TicketRepository
 
 
 # ----------------------------------------------------------------- schémas d'arguments

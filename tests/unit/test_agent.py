@@ -82,3 +82,10 @@ def test_memory_is_kept_across_turns(make_agent):
     roles = [m["role"] for m in llm.calls[1]["messages"]]
     assert roles == ["user", "assistant", "user"]
     assert "Yanis" in llm.calls[1]["messages"][0]["content"]
+
+
+def test_empty_llm_answer_is_replaced_and_memory_stays_valid(make_agent):
+    llm = ScriptedLLM([LLMResponse(""), LLMResponse("ok")])
+    agent = make_agent(llm)
+    res = agent.run("Question FastAPI sur les routes ?")
+    assert res.answer and agent.memory.messages[-1]["content"]  # pas de message assistant vide dans l'historique

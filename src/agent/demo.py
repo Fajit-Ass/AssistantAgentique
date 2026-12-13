@@ -86,7 +86,12 @@ class _BrokenRetriever:
 
 
 def run_offline_demos(s) -> None:
-    retriever = Retriever.from_config(s.index_dir, "lexical", s.chunk_size, s.chunk_overlap, 3)
+    try:
+        retriever = Retriever.from_config(s.index_dir, "lexical", s.chunk_size, s.chunk_overlap, 3)
+    except FileNotFoundError:  # premier lancement : on construit l'index hors-ligne (quelques secondes)
+        from src.ingestion.build_index import build_index
+        print("Construction de l'index lexical…", build_index("lexical", s.chunk_size, s.chunk_overlap))
+        retriever = Retriever.from_config(s.index_dir, "lexical", s.chunk_size, s.chunk_overlap, 3)
     tmp = Path(tempfile.mkdtemp())
     transcripts = ["# Démonstrations hors-ligne (LLM scripté — voir src/agent/demo.py)\n"]
     try:

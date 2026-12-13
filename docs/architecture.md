@@ -19,7 +19,7 @@ Utilisateur ─► CLI (src/cli.py) ─► Agent.run()
 
 | Sujet | Choix | Justification |
 |---|---|---|
-| Orchestration | Implémentation manuelle (~150 lignes) | Le sujet l'autorise ; boucle, bornes, reprises et logs sont explicites et testables sans framework |
+| Orchestration | Implémentation manuelle (~120 lignes) | Le sujet l'autorise ; boucle, bornes, reprises et logs sont explicites et testables sans framework |
 | Fournisseurs LLM | Interface `LLMClient` (Anthropic, OpenAI, Mistral, Ollama) + `ScriptedLLM` de test | Pas de verrouillage ; tests déterministes sans réseau |
 | Base vectorielle | ChromaDB persistante, distance cosinus | Simple, locale, métadonnées (source, section, URL) pour les citations |
 | Embeddings | `multilingual-e5-small` (dense, local) ; `lexical` (TF-IDF haché) comme référence hors-ligne | Questions en français sur une doc anglaise ⇒ multilingue ; le lexical sert de baseline reproductible |

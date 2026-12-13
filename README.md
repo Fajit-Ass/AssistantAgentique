@@ -42,10 +42,10 @@ python -m src.cli search "How to enable CORS?"   # recherche seule, sans LLM
 python -m src.cli ask "Comment activer CORS ?"   # RAG simple (réponse + sources)
 python -m src.cli chat                   # agent conversationnel (outils, mémoire, logs)
 python -m src.cli tickets [--statut ouvert] [--set 3 resolu]   # administration des tickets
-python -m src.cli demo --offline         # rejoue les 3 démonstrations sans clé d'API
+python -m src.cli demo --offline         # rejoue les 3 démonstrations sans clé d'API (construit seul l'index lexical au 1er lancement)
 python -m src.cli fetch                  # (re)télécharge le corpus depuis GitHub
 python -m src.rag.evaluate --config lexical:1000:150:5 [--with-llm]   # évaluation (docs/evaluation.md)
-pytest                                   # 50 tests (unitaires + intégration), sans réseau ni clé d'API
+pytest                                   # 51 tests (unitaires + intégration), sans réseau ni clé d'API
 ```
 
 ## Architecture (résumé — détails dans `docs/architecture.md`)

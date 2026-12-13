@@ -31,7 +31,7 @@ from pathlib import Path
 from src.config import get_settings
 from src.ingestion.build_index import build_index
 from src.rag.pipeline import RagPipeline
-from src.rag.store import Passage, Retriever, index_name
+from src.rag.store import Passage, Retriever
 
 
 def load_questions(path: Path | None = None) -> list[dict]:
