@@ -7,6 +7,7 @@
   python -m src.cli chat                       # agent conversationnel (tool calling, mémoire)
   python -m src.cli tickets [--statut ouvert] [--set ID STATUT]
   python -m src.cli demo --offline             # rejoue les 3 démonstrations sans API (LLM scripté)
+  python -m src.cli demo --live                # rejoue les 3 démonstrations avec le LLM configuré
 """
 from __future__ import annotations
 
@@ -73,8 +74,12 @@ def cmd_tickets(a, s):
 
 
 def cmd_demo(a, s):
-    from src.agent.demo import run_offline_demos
-    run_offline_demos(s)
+    if a.live:
+        from src.agent.demo_live import run_live_demos
+        run_live_demos(s)
+    else:
+        from src.agent.demo import run_offline_demos
+        run_offline_demos(s)
 
 
 def main(argv=None):
@@ -88,7 +93,10 @@ def main(argv=None):
     p = sub.add_parser("ask"); p.add_argument("question"); p.add_argument("-k", type=int, default=s.top_k)
     sub.add_parser("chat")
     p = sub.add_parser("tickets"); p.add_argument("--statut"); p.add_argument("--set", nargs=2, metavar=("ID", "STATUT"))
-    p = sub.add_parser("demo"); p.add_argument("--offline", action="store_true", required=True)
+    p = sub.add_parser("demo")
+    demo_mode = p.add_mutually_exclusive_group(required=True)
+    demo_mode.add_argument("--offline", action="store_true")
+    demo_mode.add_argument("--live", action="store_true")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "fetch":
